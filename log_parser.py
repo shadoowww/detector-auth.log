@@ -23,6 +23,13 @@ def count_failures(events):
             counts[ip] = counts.get(ip, 0) + 1
     return counts
 
+def find_suspects(counts, threshold):
+    suspects = {}
+    for ip, amount in counts.items():
+        if amount >= threshold:
+            suspects[ip] = amount
+    return suspects
+
 
 
 if __name__ == "__main__":
@@ -42,5 +49,11 @@ if __name__ == "__main__":
     print("Eventos:", len(eventos))
     for e in eventos:
         print(e)
+
+    counts = count_failures(eventos)
+    suspects = find_suspects(counts, 3)
+
+    for ip, amount in suspects.items():
+        print(f"ALERT: {ip} had {amount} failed logins")
 
 
