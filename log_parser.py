@@ -15,6 +15,16 @@ def parsear_linea(linea):
         "puerto": m.group(5),
     }
 
+def count_failures(events):
+    counts = {}
+    for event in events:
+        if event["resultado"] == "Failed":
+            ip = event["ip"]
+            counts[ip] = counts.get(ip, 0) + 1
+    return counts
+
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--log-file", required=True)

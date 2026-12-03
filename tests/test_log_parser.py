@@ -1,5 +1,5 @@
 from log_parser import parsear_linea
-
+from log_parser import count_failures
 
 def test_failed_password_invalid_user():
     line = (
@@ -12,3 +12,14 @@ def test_failed_password_invalid_user():
     assert event["resultado"] == "Failed"
     assert event["usuario"] == "admin"
     assert event["ip"] == "203.0.113.5"
+
+def test_count_failures_ignores_accepted():
+    events = [
+        {"resultado": "Failed", "ip": "203.0.113.5"},
+        {"resultado": "Failed", "ip": "203.0.113.5"},
+        {"resultado": "Accepted", "ip": "203.0.113.7"},
+    ]
+
+    counts = count_failures(events)
+
+    assert counts == {"203.0.113.5": 2}
