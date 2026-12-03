@@ -1,4 +1,5 @@
 import re
+import argparse
 
 patron = r"^(\S+) .*?(Failed|Accepted) password for (?:invalid user )?(\S+) from (\S+) port (\d+)"
 
@@ -15,8 +16,11 @@ def parsear_linea(linea):
     }
 
 if __name__ == "__main__":
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--log-file", required=True)
+    args = cli.parse_args()
     eventos = []
-    with open("sample/auth.log") as f:
+    with open(args.log_file) as f:
         for linea in f:
             evento = parsear_linea(linea)
             if evento is not None:
@@ -25,3 +29,5 @@ if __name__ == "__main__":
     print("Eventos:", len(eventos))
     for e in eventos:
         print(e)
+
+
