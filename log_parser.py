@@ -20,11 +20,14 @@ if __name__ == "__main__":
     cli.add_argument("--log-file", required=True)
     args = cli.parse_args()
     eventos = []
-    with open(args.log_file) as f:
-        for linea in f:
-            evento = parsear_linea(linea)
-            if evento is not None:
-                eventos.append(evento)
+    try:
+        with open(args.log_file) as f:
+            for linea in f:
+                evento = parsear_linea(linea)
+                if evento is not None:
+                    eventos.append(evento)
+    except FileNotFoundError:
+        cli.error(f"log file not found: {args.log_file}")
 
     print("Eventos:", len(eventos))
     for e in eventos:
