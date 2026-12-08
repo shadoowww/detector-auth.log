@@ -1,6 +1,6 @@
 import re
 import argparse
-from datetime import datetime
+from datetime import datetime, timedelta
 
 patron = r"^(\S+) .*?(Failed|Accepted) password for (?:invalid user )?(\S+) from (\S+) port (\d+)"
 
@@ -23,6 +23,16 @@ def count_failures(events):
             ip = event["ip"]
             counts[ip] = counts.get(ip, 0) + 1
     return counts
+
+def group_failure_times(events):
+    times = {}
+    for event in events:
+        if event["resultado"] == "Failed":
+            ip = event["ip"]
+            if ip not in times:
+                times[ip] = []
+            times[ip].append(event["fecha"])
+    return times
 
 def find_suspects(counts, threshold):
     suspects = {}
@@ -58,11 +68,18 @@ if __name__ == "__main__":
     print("Eventos:", len(eventos))
     for e in eventos:
         print(e)
+    
+    window = timedelta(minutes=5)
+    
+    for ip, times in group_failure_times(eventos).items():
+        if has_burst(sorted(times), args.threshold, window):
+            print(f"ALERT: {ip} had {args.threshold}+ failed logins within 5 minutes")
 
-    counts = count_failures(eventos)
-    suspects = find_suspects(counts, args.threshold)
 
-    for ip, amount in suspects.items():
-        print(f"ALERT: {ip} had {amount} failed logins")
+
+
+
+
+
 
 
