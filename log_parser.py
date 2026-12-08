@@ -35,6 +35,7 @@ def find_suspects(counts, threshold):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--log-file", required=True)
+    cli.add_argument("--threshold", type=int, default=3)
     args = cli.parse_args()
     eventos = []
     try:
@@ -51,7 +52,7 @@ if __name__ == "__main__":
         print(e)
 
     counts = count_failures(eventos)
-    suspects = find_suspects(counts, 3)
+    suspects = find_suspects(counts, args.threshold)
 
     for ip, amount in suspects.items():
         print(f"ALERT: {ip} had {amount} failed logins")
