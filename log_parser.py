@@ -1,5 +1,6 @@
 import re
 import argparse
+from datetime import datetime
 
 patron = r"^(\S+) .*?(Failed|Accepted) password for (?:invalid user )?(\S+) from (\S+) port (\d+)"
 
@@ -8,7 +9,7 @@ def parsear_linea(linea):
     if m is None:
         return None
     return {
-        "fecha": m.group(1),
+        "fecha": datetime.fromisoformat(m.group(1)),
         "resultado": m.group(2),
         "usuario": m.group(3),
         "ip": m.group(4),
