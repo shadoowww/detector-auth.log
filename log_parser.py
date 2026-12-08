@@ -54,6 +54,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--log-file", required=True)
     cli.add_argument("--threshold", type=int, default=3)
+    cli.add_argument("--window", type=int, default=5)
     args = cli.parse_args()
     eventos = []
     try:
@@ -69,11 +70,11 @@ if __name__ == "__main__":
     for e in eventos:
         print(e)
     
-    window = timedelta(minutes=5)
+    window = timedelta(minutes=args.window)
     
     for ip, times in group_failure_times(eventos).items():
         if has_burst(sorted(times), args.threshold, window):
-            print(f"ALERT: {ip} had {args.threshold}+ failed logins within 5 minutes")
+            print(f"ALERT: {ip} had {args.threshold}+ failed logins within {args.window} minutes")
 
 
 
