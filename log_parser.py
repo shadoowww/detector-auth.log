@@ -31,6 +31,13 @@ def find_suspects(counts, threshold):
             suspects[ip] = amount
     return suspects
 
+def has_burst(times, threshold, window):
+    for i in range(len(times) - threshold + 1):
+        group = times[i : i + threshold]
+        if group[-1] - group[0] <= window:
+            return True
+    return False
+
 
 
 if __name__ == "__main__":

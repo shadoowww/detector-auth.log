@@ -1,3 +1,5 @@
+from datetime import datetime, timedelta
+from log_parser import has_burst
 from log_parser import parsear_linea
 from log_parser import count_failures
 from log_parser import find_suspects
@@ -31,3 +33,37 @@ def test_find_suspects_includes_exact_threshold():
     suspects = find_suspects(counts, 3)
 
     assert suspects == {"203.0.113.5": 3}
+
+def test_has_burst_finds_cluster_in_the_middle():
+    times = [
+        datetime(2026, 1, 1, 10, 0),
+        datetime(2026, 1, 1, 10, 20),
+        datetime(2026, 1, 1, 10, 21),
+        datetime(2026, 1, 1, 10, 23),
+        datetime(2026, 1, 1, 11, 0),
+    ]
+
+    result = has_burst(times, 3, timedelta(minutes=5))
+
+    assert result is True
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
