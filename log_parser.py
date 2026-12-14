@@ -18,15 +18,6 @@ def parse_line(line):
     }
 
 
-def count_failures(events):
-    counts = {}
-    for event in events:
-        if event["result"] == "Failed":
-            ip = event["ip"]
-            counts[ip] = counts.get(ip, 0) + 1
-    return counts
-
-
 def group_failure_times(events):
     times = {}
     for event in events:
@@ -36,14 +27,6 @@ def group_failure_times(events):
                 times[ip] = []
             times[ip].append(event["timestamp"])
     return times
-
-
-def find_suspects(counts, threshold):
-    suspects = {}
-    for ip, amount in counts.items():
-        if amount >= threshold:
-            suspects[ip] = amount
-    return suspects
 
 
 def has_burst(times, threshold, window):
@@ -69,13 +52,18 @@ if __name__ == "__main__":
                     events.append(event)
     except FileNotFoundError:
         cli.error(f"log file not found: {args.log_file}")
+    except PermissionError:
+        cli.error(f"cannot read log file (check permissions or that it is not a directory): {args.log_file}")
 
-    print("Events:", len(events))
-    for e in events:
-        print(e)
+    print(f"Parsed {len(events)} authentication events")
 
     window = timedelta(minutes=args.window)
+    alerts = 0
 
     for ip, times in group_failure_times(events).items():
         if has_burst(sorted(times), args.threshold, window):
             print(f"ALERT: {ip} had {args.threshold}+ failed logins within {args.window} minutes")
+            alerts += 1
+
+    if alerts == 0:
+        print("No bursts detected")

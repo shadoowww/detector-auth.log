@@ -1,8 +1,6 @@
 from datetime import datetime, timedelta
 from log_parser import has_burst
 from log_parser import parse_line
-from log_parser import count_failures
-from log_parser import find_suspects
 
 
 def test_failed_password_invalid_user():
@@ -16,26 +14,6 @@ def test_failed_password_invalid_user():
     assert event["result"] == "Failed"
     assert event["user"] == "admin"
     assert event["ip"] == "203.0.113.5"
-
-
-def test_count_failures_ignores_accepted():
-    events = [
-        {"result": "Failed", "ip": "203.0.113.5"},
-        {"result": "Failed", "ip": "203.0.113.5"},
-        {"result": "Accepted", "ip": "203.0.113.7"},
-    ]
-
-    counts = count_failures(events)
-
-    assert counts == {"203.0.113.5": 2}
-
-
-def test_find_suspects_includes_exact_threshold():
-    counts = {"203.0.113.5": 3, "203.0.113.9": 2}
-
-    suspects = find_suspects(counts, 3)
-
-    assert suspects == {"203.0.113.5": 3}
 
 
 def test_has_burst_finds_cluster_in_the_middle():
