@@ -1,8 +1,9 @@
 from datetime import datetime, timedelta
 from log_parser import has_burst
-from log_parser import parsear_linea
+from log_parser import parse_line
 from log_parser import count_failures
 from log_parser import find_suspects
+
 
 def test_failed_password_invalid_user():
     line = (
@@ -10,22 +11,24 @@ def test_failed_password_invalid_user():
         "Failed password for invalid user admin from 203.0.113.5 port 40000 ssh2"
     )
 
-    event = parsear_linea(line)
+    event = parse_line(line)
 
-    assert event["resultado"] == "Failed"
-    assert event["usuario"] == "admin"
+    assert event["result"] == "Failed"
+    assert event["user"] == "admin"
     assert event["ip"] == "203.0.113.5"
+
 
 def test_count_failures_ignores_accepted():
     events = [
-        {"resultado": "Failed", "ip": "203.0.113.5"},
-        {"resultado": "Failed", "ip": "203.0.113.5"},
-        {"resultado": "Accepted", "ip": "203.0.113.7"},
+        {"result": "Failed", "ip": "203.0.113.5"},
+        {"result": "Failed", "ip": "203.0.113.5"},
+        {"result": "Accepted", "ip": "203.0.113.7"},
     ]
 
     counts = count_failures(events)
 
     assert counts == {"203.0.113.5": 2}
+
 
 def test_find_suspects_includes_exact_threshold():
     counts = {"203.0.113.5": 3, "203.0.113.9": 2}
@@ -33,6 +36,7 @@ def test_find_suspects_includes_exact_threshold():
     suspects = find_suspects(counts, 3)
 
     assert suspects == {"203.0.113.5": 3}
+
 
 def test_has_burst_finds_cluster_in_the_middle():
     times = [
@@ -46,24 +50,3 @@ def test_has_burst_finds_cluster_in_the_middle():
     result = has_burst(times, 3, timedelta(minutes=5))
 
     assert result is True
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
