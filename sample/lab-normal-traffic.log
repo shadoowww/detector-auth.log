@@ -1,0 +1,20 @@
+2026-12-14T16:53:11.119932+00:00 vboxuser sshd-session[4032]: pam_unix(sshd:session): session opened for user vboxuser(uid=1000) by (uid=0)
+2026-12-14T16:53:11.126915+00:00 vboxuser systemd-logind[1205]: New session '4' of user 'vboxuser' with class 'user' and type 'tty'.
+2026-12-14T16:53:19.643091+00:00 vboxuser sshd-session[4032]: syslogin_perform_logout: logout() returned an error
+2026-12-14T16:53:19.643704+00:00 vboxuser sshd-session[4099]: Received disconnect from 192.168.56.xxx port 59800:11: disconnected by user
+2026-12-14T16:53:19.644849+00:00 vboxuser sshd-session[4099]: Disconnected from user vboxuser 192.168.56.xxx port 59800
+2026-12-14T16:53:19.644895+00:00 vboxuser sshd-session[4032]: pam_unix(sshd:session): session closed for user vboxuser
+2026-12-14T16:53:19.654513+00:00 vboxuser systemd-logind[1205]: Session 4 logged out. Waiting for processes to exit.
+2026-12-14T16:53:19.655776+00:00 vboxuser systemd-logind[1205]: Removed session 4.
+2026-12-14T16:53:28.373564+00:00 vboxuser unix_chkpwd[4188]: password check failed for user (vboxuser)
+2026-12-14T16:53:28.374540+00:00 vboxuser sshd-session[4186]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.56.xxx user=vboxuser
+2026-12-14T16:53:30.764904+00:00 vboxuser sshd-session[4186]: Failed password for vboxuser from 192.168.56.xxx port 45512 ssh2
+2026-12-14T16:53:36.659065+00:00 vboxuser sshd-session[4186]: Accepted password for vboxuser from 192.168.56.xxx port 45512 ssh2
+2026-12-14T16:53:36.661814+00:00 vboxuser sshd-session[4186]: pam_unix(sshd:session): session opened for user vboxuser(uid=1000) by (uid=0)
+2026-12-14T16:53:36.670843+00:00 vboxuser systemd-logind[1205]: New session '5' of user 'vboxuser' with class 'user' and type 'tty'.
+2026-12-14T16:53:39.410016+00:00 vboxuser sshd-session[4186]: syslogin_perform_logout: logout() returned an error
+2026-12-14T16:53:39.410366+00:00 vboxuser sshd-session[4227]: Received disconnect from 192.168.56.xxx port 45512:11: disconnected by user
+2026-12-14T16:53:39.410436+00:00 vboxuser sshd-session[4227]: Disconnected from user vboxuser 192.168.56.xxx port 45512
+2026-12-14T16:53:39.411605+00:00 vboxuser sshd-session[4186]: pam_unix(sshd:session): session closed for user vboxuser
+2026-12-14T16:53:39.415878+00:00 vboxuser systemd-logind[1205]: Session 5 logged out. Waiting for processes to exit.
+2026-12-14T16:53:39.418085+00:00 vboxuser systemd-logind[1205]: Removed session 5.
